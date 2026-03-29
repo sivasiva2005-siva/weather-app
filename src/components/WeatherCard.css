@@ -1,0 +1,195 @@
+.weather-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+  position: relative;
+  overflow: hidden;
+  animation: cardIn 0.5s ease both;
+}
+.weather-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(96,165,250,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: scale(0.96) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Location */
+.wc-location {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wc-pin { font-size: 1.1rem; }
+.wc-city {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+.wc-country {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Main temperature */
+.wc-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.wc-emoji {
+  font-size: 3.5rem;
+  line-height: 1;
+  filter: drop-shadow(0 4px 12px rgba(251,191,36,0.3));
+  animation: floatIcon 4s ease-in-out infinite;
+}
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.wc-temp-block {
+  display: flex;
+  align-items: flex-start;
+}
+.wc-temp {
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  line-height: 1;
+  font-weight: 400;
+  background: linear-gradient(135deg, #f0f6ff 0%, var(--accent-cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.wc-unit {
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+  margin-top: 8px;
+  margin-left: 4px;
+}
+
+.wc-description {
+  text-transform: capitalize;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* Feels like */
+.wc-feels {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wc-feels strong { color: var(--text-primary); }
+
+.feels-badge {
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.feels-badge.hot   { background: rgba(251,191,36,0.15); color: var(--accent-amber); }
+.feels-badge.cold  { background: rgba(96,165,250,0.15); color: var(--accent-blue); }
+.feels-badge.neutral { background: var(--bg-glass); color: var(--text-muted); }
+
+/* Min/Max */
+.wc-minmax {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.minmax-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+.minmax-icon {
+  font-size: 1rem;
+  color: var(--accent-amber);
+  font-weight: 700;
+}
+.minmax-icon.down { color: var(--accent-blue); }
+.minmax-divider {
+  width: 1px;
+  height: 14px;
+  background: var(--border);
+}
+
+/* Quick stats */
+.wc-stats {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 8px;
+  border-right: 1px solid var(--border);
+  background: var(--bg-glass);
+}
+.stat:last-child { border-right: none; }
+.stat-icon { font-size: 1.2rem; }
+.stat-val {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.stat-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* Sun */
+.wc-sun {
+  display: flex;
+  gap: 12px;
+}
+.sun-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 1.4rem;
+}
+.sun-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.sun-time {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
